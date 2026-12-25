@@ -25,6 +25,8 @@ Const GMEM_ZEROINT=$40
 
 Function Sleep( dwMilliseconds )="void Sleep(DWORD)!"
 Function beep( dwFreq,dwDuration )="BOOL Beep(DWORD,DWORD)!"
+' Windows owns the returned UTF-16 command line. Do not modify or free it.
+Function GetCommandLineW:Short Ptr()="LPWSTR GetCommandLineW()!"
 Function GetModuleHandleA:Byte Ptr( lpModuleName:Byte Ptr  )="HMODULE GetModuleHandleA(LPCSTR)!"
 Function GetModuleHandleW:Byte Ptr( lpModuleName:Short Ptr )="HMODULE GetModuleHandleW(LPCWSTR)!"
 Function SetFileAttributesA( lpFileName$z,dwFileAttributes )="BOOL SetFileAttributesA(LPCSTR,DWORD)!"
@@ -36,6 +38,7 @@ Function GetCurrentThreadId:UInt()="DWORD GetCurrentThreadId()!"
 
 Function GlobalAlloc:Byte Ptr(uFlags:UInt,dwBytes:Size_T)="HGLOBAL GlobalAlloc(UINT ,SIZE_T )!"
 Function GlobalSize:Size_T(hMem:Byte Ptr)="SIZE_T GlobalSize(HGLOBAL )!"
+Function LocalFree:Byte Ptr(hMem:Byte Ptr)="HLOCAL LocalFree(HLOCAL)!"
 Function GlobalFree:Byte Ptr(hMem:Byte Ptr)="HGLOBAL GlobalFree(HGLOBAL)!"
 Function GlobalLock:Byte Ptr(hMem:Byte Ptr)="LPVOID GlobalLock(HGLOBAL)!"
 Function GlobalUnlock(hMem:Byte Ptr)="BOOL GlobalUnlock(HGLOBAL)!"
